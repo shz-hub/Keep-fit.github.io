@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>健身计划记录</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏋️ 健身计划记录</h1>
+            <p>记录每一次进步，见证更好的自己</p>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="add">添加记录</button>
+            <button class="tab-btn" data-tab="history">历史记录</button>
+            <button class="tab-btn" data-tab="stats">数据统计</button>
+        </nav>
+
+        <!-- 添加记录页面 -->
+        <section id="add-tab" class="tab-content active">
+            <div class="card">
+                <h2>添加新训练</h2>
+                <form id="workout-form">
+                    <div class="form-group">
+                        <label for="workout-date">训练日期</label>
+                        <input type="date" id="workout-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="workout-name">训练计划名称</label>
+                        <input type="text" id="workout-name" placeholder="例如：胸肌训练、腿部训练" required>
+                    </div>
+                    
+                    <div id="exercises-container">
+                        <h3>训练动作</h3>
+                        <div class="exercise-item">
+                            <div class="exercise-row">
+                                <input type="text" class="exercise-name" placeholder="动作名称" required>
+                                <input type="number" class="exercise-sets" placeholder="组数" min="1" required>
+                                <input type="number" class="exercise-reps" placeholder="次数" min="1" required>
+                                <input type="number" class="exercise-weight" placeholder="重量(kg)" min="0" step="0.5">
+                                <button type="button" class="btn-remove" onclick="removeExercise(this)">✕</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="btn-add-exercise" onclick="addExercise()">+ 添加动作</button>
+                    <button type="submit" class="btn-submit">保存记录</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 历史记录页面 -->
+        <section id="history-tab" class="tab-content">
+            <div class="card">
+                <h2>训练历史</h2>
+                <div class="filter-bar">
+                    <input type="text" id="search-input" placeholder="搜索训练计划...">
+                    <select id="sort-select">
+                        <option value="date-desc">最新优先</option>
+                        <option value="date-asc">最早优先</option>
+                    </select>
+                </div>
+                <div id="workout-list"></div>
+            </div>
+        </section>
+
+        <!-- 数据统计页面 -->
+        <section id="stats-tab" class="tab-content">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>总训练次数</h3>
+                    <p class="stat-number" id="total-workouts">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>本周训练</h3>
+                    <p class="stat-number" id="weekly-workouts">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>本月训练</h3>
+                    <p class="stat-number" id="monthly-workouts">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>总动作数</h3>
+                    <p class="stat-number" id="total-exercises">0</p>
+                </div>
+            </div>
+            
+            <div class="card chart-card">
+                <h2>训练频率趋势</h2>
+                <canvas id="frequency-chart"></canvas>
+            </div>
+            
+            <div class="card chart-card">
+                <h2>各部位训练分布</h2>
+                <canvas id="body-part-chart"></canvas>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
